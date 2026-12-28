@@ -2,342 +2,502 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f2e8">
-  <meta name="description" content="Plan your next pizza night with easy dough sliders and exact ingredient weights.">
-  <title>Pizza Dough Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4eee3">
+  <meta name="description" content="Pizzulator scales pizza dough ingredients by pizza size, hydration, and batch count.">
+  <title>Pizzulator — Pizza Dough Calculator</title>
   <style>
     :root {
       color-scheme: light;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #29251f;
-      background: #f7f2e8;
+      font-family: "Segoe UI Variable", "Segoe UI", "Aptos", ui-sans-serif, system-ui, sans-serif;
+      color: #29261f;
+      background: #f4eee3;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
-      --ink-soft: #746d62;
+      --ink-soft: #716b60;
       --line: #e8dfd1;
       --tomato: #c84f32;
-      --tomato-dark: #a63d27;
       --basil: #355a42;
       --cream: #fffdf8;
+      --gold: #e2a35a;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      min-width: 320px;
+      min-height: 100%;
+    }
+
     body {
       min-width: 320px;
       min-height: 100vh;
+      min-height: 100svh;
       margin: 0;
-      padding: 24px 20px 56px;
-      background:
-        radial-gradient(ellipse at 10% 12%, rgb(226 171 91 / 12%), transparent 32rem),
-        #f7f2e8;
+      padding: 14px 20px;
+      background: #f4eee3;
     }
 
     main {
-      width: min(100%, 920px);
+      width: min(100%, 1050px);
       margin: 0 auto;
     }
 
-    .site-header {
+    .site-header,
+    .brand,
+    .header-meta,
+    .hero,
+    .section-heading,
+    .slider-heading,
+    .results-heading,
+    .total-wrap,
+    .actions,
+    .control-head,
+    .control-foot,
+    .ingredient-main,
+    .preset-row,
+    .ball-presets {
       display: flex;
       align-items: center;
+    }
+
+    .site-header,
+    .hero,
+    .section-heading,
+    .slider-heading,
+    .results-heading,
+    .total-wrap,
+    .actions,
+    .control-head,
+    .control-foot,
+    .ingredient-main {
       justify-content: space-between;
-      margin-bottom: 52px;
+    }
+
+    .site-header {
+      min-height: 40px;
+      margin-bottom: 12px;
     }
 
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: #29251f;
-      font-size: 0.95rem;
-      font-weight: 850;
-      letter-spacing: -0.02em;
+      gap: 9px;
+      color: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
       text-decoration: none;
     }
 
     .brand-mark {
       display: grid;
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       place-items: center;
-      border-radius: 12px;
-      background: #f4dfb9;
-      font-size: 1.2rem;
+      border-radius: 11px;
+      background: #f2dfbe;
     }
 
-    .header-pill {
-      display: inline-flex;
-      align-items: center;
+    .brand-mark svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .header-meta {
       gap: 8px;
       color: var(--basil);
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-size: 0.7rem;
+      font-weight: 650;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-    }
-
-    .header-pill::before {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #6f9a61;
-      content: "";
     }
 
     .hero {
-      max-width: 700px;
-      margin: 0 auto 34px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      margin: 0 0 12px;
-      color: var(--tomato);
-      font-size: 0.74rem;
-      font-weight: 850;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 14px;
     }
 
     h1 {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.7rem, 8vw, 5rem);
+      font-size: clamp(2rem, 5vw, 3.1rem);
       font-weight: 500;
-      letter-spacing: -0.065em;
+      letter-spacing: -0.06em;
       line-height: 0.98;
     }
 
-    h1 span {
-      color: var(--tomato);
-      font-style: italic;
-    }
-
     .intro {
-      max-width: 510px;
-      margin: 17px auto 0;
+      max-width: 340px;
+      margin: 0 0 3px;
       color: var(--ink-soft);
-      font-size: 1rem;
-      line-height: 1.65;
+      font-size: 0.83rem;
+      line-height: 1.45;
     }
 
     .calculator {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 24px;
+      border-radius: 20px;
       background: var(--cream);
-      box-shadow: 0 20px 60px rgb(65 48 28 / 8%);
+      box-shadow: 0 8px 24px rgb(65 48 28 / 7%);
     }
 
-    .settings {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-      padding: 28px;
+    .controls,
+    .results {
+      min-width: 0;
+      padding: 20px;
+    }
+
+    .controls {
+      border-right: 1px solid var(--line);
       background: #fcf8f0;
+    }
+
+    .section-heading {
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: -0.035em;
+    }
+
+    .section-kicker {
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      font-weight: 650;
+    }
+
+    .control-stack {
+      display: grid;
+      gap: 12px;
     }
 
     .slider-card {
       display: grid;
-      gap: 14px;
+      gap: 5px;
       min-width: 0;
     }
 
     .slider-heading {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
       gap: 8px;
       color: #575046;
-      font-size: 0.83rem;
-      font-weight: 750;
+      font-size: 0.78rem;
+      font-weight: 650;
     }
 
     .slider-value {
-      color: #29251f;
-      font-size: 1rem;
+      color: #29261f;
+      font-size: 0.91rem;
       font-variant-numeric: tabular-nums;
-      font-weight: 850;
+      font-weight: 700;
+    }
+
+    .dimension-value {
+      display: grid;
+      gap: 2px;
+      justify-items: end;
+      line-height: 1;
+    }
+
+    .dimension-value small {
+      color: var(--ink-soft);
+      font-size: 0.64rem;
+      font-weight: 500;
     }
 
     .range {
       width: 100%;
-      height: 26px;
+      height: 22px;
       margin: 0;
       padding: 0;
       appearance: none;
       background: transparent;
       cursor: pointer;
+      touch-action: pan-y;
     }
 
     .range::-webkit-slider-runnable-track {
-      height: 7px;
+      height: 6px;
       border-radius: 99px;
-      background: linear-gradient(90deg, #d45b39, #e59b56);
+      background: linear-gradient(to right, var(--tomato) 0%, var(--gold) var(--progress, 50%), #e6dfd3 var(--progress, 50%), #e6dfd3 100%);
     }
 
     .range::-moz-range-track {
-      height: 7px;
+      height: 6px;
       border-radius: 99px;
-      background: linear-gradient(90deg, #d45b39, #e59b56);
+      background: linear-gradient(to right, var(--tomato) 0%, var(--gold) var(--progress, 50%), #e6dfd3 var(--progress, 50%), #e6dfd3 100%);
     }
 
     .range::-webkit-slider-thumb {
-      width: 22px;
-      height: 22px;
-      margin-top: -7.5px;
+      width: 20px;
+      height: 20px;
+      margin-top: -7px;
       appearance: none;
-      border: 4px solid #fffdf8;
+      border: 3px solid var(--cream);
       border-radius: 50%;
       background: var(--tomato);
       box-shadow: 0 1px 5px rgb(47 30 18 / 25%);
     }
 
     .range::-moz-range-thumb {
-      width: 15px;
-      height: 15px;
-      border: 4px solid #fffdf8;
+      width: 14px;
+      height: 14px;
+      border: 3px solid var(--cream);
       border-radius: 50%;
       background: var(--tomato);
       box-shadow: 0 1px 5px rgb(47 30 18 / 25%);
     }
 
-    .range:focus-visible {
-      outline: 3px solid rgb(200 79 50 / 22%);
-      outline-offset: 5px;
+    .range:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgb(200 79 50 / 24%);
+      outline-offset: 3px;
     }
 
     .range-ends {
       display: flex;
       justify-content: space-between;
-      margin-top: -8px;
       color: #928a7d;
-      font-size: 0.7rem;
+      font-size: 0.64rem;
       font-variant-numeric: tabular-nums;
     }
 
-    .suggestion {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      margin: 0 28px 26px;
-      border: 1px solid #efdfc3;
-      border-radius: 16px;
-      padding: 17px 18px;
-      background: #fff8e9;
+    .preset-block {
+      display: grid;
+      gap: 6px;
+      margin-top: 2px;
     }
 
-    .suggestion-copy {
+    .micro-label {
+      color: #7d7569;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+    }
+
+    .preset-row,
+    .ball-presets {
+      gap: 6px;
+    }
+
+    .preset,
+    .ball-preset {
+      border: 1px solid #e3d9ca;
+      border-radius: 8px;
+      background: #fffdf8;
+      color: #544d42;
+      font: inherit;
+      font-size: 0.68rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+
+    .preset {
+      min-height: 30px;
+      flex: 1;
+      padding: 0 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preset[aria-pressed="true"] {
+      border-color: #bf5638;
+      background: #fff0e8;
+      color: #9c3d25;
+    }
+
+    .ball-preset {
+      min-height: 28px;
+      flex: 1;
+      padding: 0 6px;
+      font-size: 0.63rem;
+    }
+
+    .preset:hover,
+    .ball-preset:hover {
+      border-color: #c78668;
+    }
+
+    .hydration-hint {
+      min-height: 29px;
+      margin: 7px 0 0;
+      color: var(--basil);
+      font-size: 0.7rem;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    .control-head {
+      gap: 8px;
+    }
+
+    .control-foot {
+      gap: 10px;
+      color: #928a7d;
+      font-size: 0.64rem;
+    }
+
+    .results-heading {
+      align-items: start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .pizza-answer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 15px;
+      border: 1px solid #e8dfd1;
+      border-radius: 14px;
+      padding: 10px 14px;
+      background: #f8f2e7;
+    }
+
+    .pizza-answer-art {
+      width: 76px;
+      height: 76px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 3px 2px rgb(73 47 20 / 16%));
+    }
+
+    .pizza-answer-copy {
       display: grid;
       gap: 4px;
     }
 
-    .suggestion-label {
-      color: #8d6a33;
-      font-size: 0.68rem;
-      font-weight: 850;
-      letter-spacing: 0.1em;
+    .pizza-answer-label {
+      color: var(--tomato);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
-    .suggestion-copy strong {
-      color: #383024;
-      font-size: 0.96rem;
+    .pizza-answer-copy strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18rem;
+      font-weight: 500;
     }
 
-    .suggestion-copy span:last-child {
+    .pizza-answer-copy span:last-child {
       color: var(--ink-soft);
-      font-size: 0.8rem;
-      line-height: 1.45;
+      font-size: 0.7rem;
+    }
+
+    .total-wrap {
+      align-items: baseline;
+      gap: 8px;
+      text-align: right;
+    }
+
+    .total-wrap span {
+      color: var(--ink-soft);
+      font-size: 0.66rem;
+      font-weight: 700;
+    }
+
+    .total-wrap strong {
+      color: #29261f;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .actions {
+      justify-content: flex-start;
+      gap: 7px;
+      margin: 0 0 12px;
     }
 
     button {
-      min-height: 42px;
-      flex: 0 0 auto;
+      transition: background-color 120ms ease, transform 120ms ease;
+    }
+
+    .action-button {
+      min-height: 34px;
       border: 0;
-      border-radius: 10px;
-      padding: 0 15px;
+      border-radius: 9px;
+      padding: 0 11px;
       background: var(--basil);
       color: white;
       font: inherit;
-      font-size: 0.8rem;
-      font-weight: 800;
+      font-size: 0.7rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: background-color 140ms ease, transform 140ms ease;
     }
 
-    button:hover {
+    .calculate-button {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .action-button:hover {
       background: #284934;
       transform: translateY(-1px);
     }
 
-    button:focus-visible {
-      outline: 3px solid rgb(53 90 66 / 25%);
-      outline-offset: 3px;
+    .action-button.secondary {
+      border: 1px solid var(--line);
+      background: white;
+      color: #504a40;
     }
 
-    .results {
-      padding: 27px 28px 24px;
-      border-top: 1px solid var(--line);
+    .action-button.secondary:hover {
+      background: #f7f1e7;
     }
 
-    .results-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    h2 {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.8rem;
-      font-weight: 500;
-      letter-spacing: -0.04em;
-    }
-
-    .yield {
-      color: var(--ink-soft);
-      font-size: 0.8rem;
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-    }
-
-    .yield strong {
-      display: block;
-      margin-top: 3px;
-      color: #29251f;
-      font-size: 1.05rem;
+    .action-button.reset {
+      margin-left: auto;
     }
 
     .table-wrap {
-      overflow-x: auto;
+      width: 100%;
     }
 
     table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
       text-align: left;
     }
 
+    col.ingredient-col {
+      width: 29%;
+    }
+
+    col.percent-col {
+      width: 18%;
+    }
+
+    col.batch-col {
+      width: 27%;
+    }
+
+    col.per-ball-col {
+      width: 26%;
+    }
+
     th,
     td {
-      padding: 12px 10px;
+      padding: 8px 4px;
       border-bottom: 1px solid #eee8dd;
     }
 
     th {
       color: #81796d;
-      font-size: 0.68rem;
-      font-weight: 850;
-      letter-spacing: 0.09em;
+      font-size: 0.59rem;
+      font-weight: 700;
+      letter-spacing: 0.025em;
       text-transform: uppercase;
     }
 
@@ -348,7 +508,10 @@
     }
 
     td {
-      font-size: 0.94rem;
+      overflow: hidden;
+      font-size: 0.73rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     tbody tr:last-child td {
@@ -356,98 +519,505 @@
     }
 
     .ingredient {
-      font-weight: 750;
-    }
-
-    .note {
-      margin: 15px 0 0;
-      color: var(--ink-soft);
-      font-size: 0.78rem;
-      line-height: 1.55;
-    }
-
-    .error {
-      margin: 16px 0 0;
-      color: #a32e20;
-      font-size: 0.9rem;
       font-weight: 650;
     }
 
+    .percent-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 2px;
+    }
+
+    .percent-input {
+      width: 40px;
+      height: 26px;
+      border: 1px solid #e2d9cb;
+      border-radius: 6px;
+      padding: 0 3px;
+      background: #fffdf8;
+      color: #403a32;
+      font: inherit;
+      font-size: 0.68rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .percent-input-wrap span {
+      color: #716b60;
+      font-size: 0.66rem;
+    }
+
+    .percentage-fixed {
+      color: #777064;
+      font-size: 0.68rem;
+    }
+
+    .note {
+      margin: 9px 0 0;
+      color: var(--ink-soft);
+      font-size: 0.66rem;
+      line-height: 1.4;
+    }
+
+    .yield-note {
+      margin: 8px 0 0;
+      color: var(--basil);
+      font-size: 0.69rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .note strong {
+      color: #504b41;
+    }
+
     .site-footer {
-      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
       color: #8d8578;
-      font-size: 0.75rem;
-      text-align: center;
+      font-size: 0.65rem;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 3;
+      right: 16px;
+      bottom: 16px;
+      max-width: min(380px, calc(100vw - 32px));
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #29261f;
+      color: white;
+      font-size: 0.8rem;
+      box-shadow: 0 8px 28px rgb(0 0 0 / 18%);
+    }
+
+    .toast[data-error="true"] {
+      background: #9c3025;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
     }
 
     [hidden] {
       display: none !important;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       body {
-        padding: 14px 14px 34px;
+        padding: 8px 10px 10px;
+      }
+
+      main {
+        max-width: 560px;
       }
 
       .site-header {
-        margin-bottom: 38px;
+        min-height: 32px;
+        margin-bottom: 8px;
       }
 
-      .header-pill {
-        font-size: 0.65rem;
+      .brand-mark {
+        width: 30px;
+        height: 30px;
       }
 
-      .settings {
+      .hero {
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        font-size: clamp(1.8rem, 8vw, 2.45rem);
+      }
+
+      .intro {
+        display: none;
+      }
+
+      .calculator {
         grid-template-columns: 1fr;
-        gap: 24px;
-        padding: 22px 20px 18px;
+        border-radius: 16px;
       }
 
-      .suggestion {
-        align-items: flex-start;
-        margin: 0 16px 20px;
-        padding: 15px;
-      }
-
-      .suggestion-copy span:last-child {
-        max-width: 250px;
-      }
-
-      button {
-        min-height: 44px;
-        padding: 0 12px;
-      }
-
+      .controls,
       .results {
-        padding: 22px 16px 18px;
+        padding: 13px 14px;
+      }
+
+      .controls {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-heading {
+        margin-bottom: 8px;
+      }
+
+      .control-stack {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 16px;
+      }
+
+      .slider-card:first-child {
+        grid-column: 1 / -1;
+      }
+
+      .range-ends {
+        display: none;
+      }
+
+      .preset-block {
+        margin-top: 8px;
+      }
+
+      .hydration-hint {
+        min-height: 0;
+        margin-top: 5px;
+        font-size: 0.64rem;
+      }
+
+      .results-heading {
+        align-items: center;
+        margin-bottom: 7px;
+      }
+
+      .pizza-answer {
+        gap: 10px;
+        margin-bottom: 10px;
+        padding: 8px 10px;
+      }
+
+      .pizza-answer-art {
+        width: 62px;
+        height: 62px;
+      }
+
+      .pizza-answer-copy strong {
+        font-size: 1.05rem;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      .total-wrap {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 1px;
+      }
+
+      .actions {
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+
+      .action-button {
+        min-height: 32px;
+        padding: 0 9px;
+        font-size: 0.66rem;
       }
 
       th,
       td {
-        padding: 12px 6px;
+        padding: 5px 3px;
+      }
+
+      th {
+        font-size: 0.53rem;
+        letter-spacing: 0.03em;
+      }
+
+      td {
+        font-size: 0.68rem;
+      }
+
+      .percent-input {
+        width: 35px;
+        height: 24px;
+        font-size: 0.64rem;
+      }
+
+      .note {
+        margin-top: 6px;
+        font-size: 0.61rem;
+      }
+
+      .site-footer {
+        margin-top: 6px;
+        font-size: 0.6rem;
       }
     }
 
-    @media (max-width: 390px) {
-      .brand {
-        font-size: 0.85rem;
+    @media (max-width: 360px) {
+      body {
+        padding-right: 7px;
+        padding-left: 7px;
       }
 
-      .suggestion {
-        flex-direction: column;
+      .controls,
+      .results {
+        padding-right: 10px;
+        padding-left: 10px;
       }
 
-      .suggestion button {
-        width: 100%;
+      .header-meta {
+        font-size: 0.58rem;
+      }
+
+      .ball-preset {
+        padding: 0 3px;
+        font-size: 0.58rem;
+      }
+
+      col.ingredient-col {
+        width: 27%;
+      }
+
+      col.percent-col {
+        width: 19%;
+      }
+
+      col.batch-col {
+        width: 27%;
+      }
+
+      col.per-ball-col {
+        width: 27%;
+      }
+    }
+
+    @media (max-height: 720px) {
+      body {
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+
+      .site-header {
+        min-height: 28px;
+        margin-bottom: 4px;
+      }
+
+      .brand-mark {
+        width: 27px;
+        height: 27px;
+      }
+
+      .hero {
+        margin-bottom: 6px;
+      }
+
+      h1 {
+        font-size: clamp(1.55rem, 4vw, 2.1rem);
+      }
+
+      .controls,
+      .results {
+        padding-top: 9px;
+        padding-bottom: 9px;
+      }
+
+      .section-heading {
+        margin-bottom: 5px;
+      }
+
+      .control-stack {
+        gap: 5px 12px;
+      }
+
+      .slider-card {
+        gap: 2px;
+      }
+
+      .range {
+        height: 19px;
+      }
+
+      .preset-block {
+        gap: 4px;
+        margin-top: 4px;
+      }
+
+      .preset {
+        min-height: 26px;
+      }
+
+      .ball-preset {
+        min-height: 24px;
+      }
+
+      .hydration-hint {
+        display: none;
       }
 
       .results-heading {
-        align-items: flex-start;
-        flex-direction: column;
+        margin-bottom: 4px;
       }
 
-      .yield {
-        text-align: left;
+      .actions {
+        margin-bottom: 3px;
+      }
+
+      th,
+      td {
+        padding-top: 3px;
+        padding-bottom: 3px;
+      }
+
+      .percent-input {
+        height: 21px;
+      }
+
+      .note,
+      .site-footer {
+        display: none;
+      }
+    }
+
+    @media (max-width: 380px) and (max-height: 650px) {
+      body {
+        overflow: hidden;
+        padding: 4px;
+      }
+
+      body.results-visible {
+        overflow-y: auto;
+      }
+
+      main,
+      .calculator {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .site-header {
+        min-height: 22px;
+        margin-bottom: 2px;
+      }
+
+      .brand {
+        gap: 5px;
+        font-size: 0.7rem;
+      }
+
+      .brand-mark {
+        width: 21px;
+        height: 21px;
+      }
+
+      .header-meta,
+      .control-foot {
+        display: none;
+      }
+
+      .hero {
+        margin-bottom: 3px;
+      }
+
+      h1 {
+        font-size: 1.35rem;
+      }
+
+      .calculator {
+        border-radius: 11px;
+      }
+
+      .controls,
+      .results {
+        overflow: hidden;
+        padding: 5px 8px;
+      }
+
+      .section-heading {
+        margin-bottom: 3px;
+      }
+
+      .control-stack {
+        gap: 3px 6px;
+      }
+
+      .range {
+        height: 15px;
+      }
+
+      .preset-block {
+        gap: 2px;
+        margin-top: 3px;
+      }
+
+      .preset {
+        min-height: 20px;
+        padding: 0 3px;
+        font-size: 0.52rem;
+      }
+
+      .ball-preset {
+        min-height: 19px;
+        padding: 0 2px;
+        font-size: 0.48rem;
+      }
+
+      .actions {
+        gap: 4px;
+        margin-bottom: 2px;
+      }
+
+      .action-button {
+        min-height: 21px;
+        padding: 0 5px;
+        font-size: 0.52rem;
+      }
+
+      col.ingredient-col {
+        width: 25%;
+      }
+
+      col.percent-col {
+        width: 21%;
+      }
+
+      col.batch-col {
+        width: 27%;
+      }
+
+      col.per-ball-col {
+        width: 27%;
+      }
+
+      th,
+      td {
+        padding: 2px 1px;
+      }
+
+      .percent-input {
+        width: 25px;
+        height: 16px;
+        padding: 0 2px;
+        font-size: 0.52rem;
+      }
+
+      .percent-input-wrap {
+        gap: 1px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
       }
     }
   </style>
@@ -455,158 +1025,497 @@
 <body>
   <main>
     <header class="site-header">
-      <a class="brand" href="#" aria-label="Pizza Dough Lab home">
-        <span class="brand-mark" aria-hidden="true">🍕</span>
-        <span>Pizza Dough Lab</span>
+      <a class="brand" href="./" aria-label="Pizzulator home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="2.75" width="16" height="18.5" rx="3" stroke="#9c3d25" stroke-width="1.7"/>
+            <rect x="7" y="5.75" width="10" height="4" rx="1" fill="#c84f32"/>
+            <circle cx="8" cy="13" r="1.15" fill="#355a42"/>
+            <circle cx="12" cy="13" r="1.15" fill="#355a42"/>
+            <circle cx="16" cy="13" r="1.15" fill="#355a42"/>
+            <circle cx="8" cy="17" r="1.15" fill="#355a42"/>
+            <circle cx="12" cy="17" r="1.15" fill="#355a42"/>
+            <circle cx="16" cy="17" r="1.15" fill="#355a42"/>
+          </svg>
+        </span>
+        <span>Pizzulator</span>
       </a>
-      <span class="header-pill">Made for pizza night</span>
+      <div class="header-meta">Pizza dough · gram weights</div>
     </header>
 
     <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">Your next pizza starts here</p>
-      <h1 id="page-title">Dial in your <span>dough.</span></h1>
-      <p class="intro">Slide to set your batch, pick a hydration, and get the exact weights. Simple ingredients, better pizza.</p>
+      <div>
+        <h1 id="page-title">Pizza dough calculator</h1>
+      </div>
+      <p class="intro">Choose a diameter and batch size. Get the ingredient weights in grams.</p>
     </section>
 
     <section class="calculator" aria-label="Pizza dough calculator">
-      <div class="settings">
-        <label class="slider-card" for="hydration">
-          <span class="slider-heading"><span>Hydration</span><output class="slider-value" id="hydration-value" for="hydration">70%</output></span>
-          <input class="range" id="hydration" name="hydration" type="range" min="50" max="80" step="1" value="70">
-          <span class="range-ends" aria-hidden="true"><span>50%</span><span>80%</span></span>
-        </label>
-        <label class="slider-card" for="ball-count">
-          <span class="slider-heading"><span>Dough balls</span><output class="slider-value" id="ball-count-value" for="ball-count">6</output></span>
-          <input class="range" id="ball-count" name="ball-count" type="range" min="1" max="12" step="1" value="6">
-          <span class="range-ends" aria-hidden="true"><span>1 ball</span><span>12 balls</span></span>
-        </label>
-        <label class="slider-card" for="ball-weight">
-          <span class="slider-heading"><span>Size per ball</span><output class="slider-value" id="ball-weight-value" for="ball-weight">9.5 oz</output></span>
-          <input class="range" id="ball-weight" name="ball-weight" type="range" min="5" max="16" step="0.5" value="9.5">
-          <span class="range-ends" aria-hidden="true"><span>5 oz</span><span>16 oz</span></span>
-        </label>
-      </div>
-
-      <aside class="suggestion" aria-label="Suggested pizza dough hydration">
-        <div class="suggestion-copy">
-          <span class="suggestion-label">Our classic pick</span>
-          <strong>65% hydration</strong>
-          <span>A supple dough that’s easier to handle and shape. New to pizza dough? Start here.</span>
+      <section class="controls" aria-labelledby="batch-heading">
+        <div class="section-heading">
+          <h2 id="batch-heading">Build your batch</h2>
+          <span class="section-kicker">Set your dough</span>
         </div>
-        <button id="use-suggestion" type="button">Use 65%</button>
-      </aside>
 
-      <div class="results" aria-live="polite">
+        <div class="control-stack">
+          <label class="slider-card" for="hydration">
+            <span class="slider-heading"><span>Hydration</span><output class="slider-value" id="hydration-value" for="hydration">70%</output></span>
+            <input class="range" id="hydration" name="hydration" type="range" min="50" max="80" step="5" value="70">
+            <span class="range-ends" aria-hidden="true"><span>50% firm</span><span>80% soft</span></span>
+          </label>
+
+          <label class="slider-card" for="ball-count">
+            <span class="slider-heading"><span>Pizza count</span><output class="slider-value" id="ball-count-value" for="ball-count">6</output></span>
+            <input class="range" id="ball-count" name="ball-count" type="range" min="1" max="12" step="1" value="6">
+            <span class="range-ends" aria-hidden="true"><span>1</span><span>12</span></span>
+          </label>
+
+          <label class="slider-card" for="pizza-diameter">
+            <span class="slider-heading"><span>Pizza diameter</span><output class="slider-value dimension-value" id="diameter-value" for="pizza-diameter" aria-label="12 inches, 30.5 centimeters"><span id="diameter-inches">12″</span><small id="diameter-centimeters">30.5 cm</small></output></span>
+            <input class="range" id="pizza-diameter" name="pizza-diameter" type="range" min="8" max="16" step="1" value="12">
+            <span class="range-ends" aria-hidden="true"><span>8″</span><span>16″</span></span>
+          </label>
+        </div>
+
+        <div class="preset-block">
+          <span class="micro-label">Hydration presets · suggested 65%</span>
+          <div class="preset-row" role="group" aria-label="Hydration presets">
+            <button class="preset" type="button" data-hydration="60" aria-pressed="false">60% Firm</button>
+            <button class="preset" type="button" data-hydration="65" aria-pressed="false">65% Classic</button>
+            <button class="preset" type="button" data-hydration="70" aria-pressed="true">70% Airy</button>
+            <button class="preset" type="button" data-hydration="75" aria-pressed="false">75% Soft</button>
+          </div>
+          <p class="hydration-hint" id="hydration-hint" aria-live="polite">Soft, airy dough. Handle gently; a strong flour helps.</p>
+        </div>
+
+        <div class="preset-block">
+          <div class="control-head">
+            <span class="micro-label">Common pizza sizes</span>
+          </div>
+          <div class="ball-presets" role="group" aria-label="Pizza diameter">
+            <button class="ball-preset" type="button" data-diameter="10" aria-label="Set 10-inch pizza size">10″ pizza</button>
+            <button class="ball-preset" type="button" data-diameter="12" aria-label="Set 12-inch pizza size">12″ pizza</button>
+            <button class="ball-preset" type="button" data-diameter="14" aria-label="Set 14-inch pizza size">14″ pizza</button>
+          </div>
+          <div class="control-foot"><span>12″ reference: 1,000 g flour + 700 g water for 6 at 70%</span></div>
+        </div>
+        <button class="action-button calculate-button" id="calculate-recipe" type="button" aria-controls="recipe-results">Calculate recipe</button>
+      </section>
+
+      <section class="results" id="recipe-results" aria-labelledby="ingredients-heading" hidden>
+        <div class="pizza-answer">
+          <svg class="pizza-answer-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <circle cx="60" cy="60" r="57" fill="#c98735"/>
+            <circle cx="60" cy="60" r="50" fill="#b9432c"/>
+            <circle cx="60" cy="60" r="43" fill="#f3cf72"/>
+            <path d="M25 42c8-11 20-18 33-20l-4 9-11 7-11 9zM83 31l9 9-5 11-12-8-3-7zM29 79l12-4 9 10-7 12-10-6zM78 83l13-8 9 9-7 12-12-2z" fill="#e1ae4f" opacity=".8"/>
+            <circle cx="45" cy="44" r="7" fill="#b8422f"/>
+            <circle cx="75" cy="42" r="7" fill="#b8422f"/>
+            <circle cx="62" cy="66" r="7" fill="#b8422f"/>
+            <circle cx="39" cy="75" r="7" fill="#b8422f"/>
+            <circle cx="82" cy="75" r="7" fill="#b8422f"/>
+            <circle cx="45" cy="43" r="1.5" fill="#f6d88c"/>
+            <circle cx="75" cy="41" r="1.5" fill="#f6d88c"/>
+            <circle cx="62" cy="65" r="1.5" fill="#f6d88c"/>
+            <circle cx="39" cy="74" r="1.5" fill="#f6d88c"/>
+            <circle cx="82" cy="74" r="1.5" fill="#f6d88c"/>
+            <path d="M55 43c5-7 10-6 10-2-3 5-7 7-10 2zm19 20c6-7 11-5 9-1-3 4-6 6-9 1zm-34 7c5-7 10-6 10-2-3 5-7 7-10 2z" fill="#456a42"/>
+          </svg>
+          <div class="pizza-answer-copy">
+            <span class="pizza-answer-label">Your pizza plan</span>
+            <strong id="pizza-answer-title">6 × 12″ pizzas</strong>
+            <span id="pizza-answer-detail">30.5 cm each · about 10.1 oz dough each</span>
+          </div>
+        </div>
         <div class="results-heading">
-          <h2>Your ingredients</h2>
-          <div class="yield">Batch weight<strong id="total-weight">—</strong></div>
+          <h2 id="ingredients-heading">Ingredients</h2>
+          <div class="total-wrap"><span>Total dough</span><strong id="total-weight">1,723 g</strong></div>
         </div>
+
+        <div class="actions">
+          <button class="action-button" id="copy-recipe" type="button">Copy recipe</button>
+          <button class="action-button secondary" id="share-recipe" type="button">Share</button>
+          <button class="action-button secondary reset" id="reset-recipe" type="button">Reset</button>
+        </div>
+
         <div class="table-wrap">
           <table>
+            <colgroup>
+              <col class="ingredient-col">
+              <col class="percent-col">
+              <col class="batch-col">
+              <col class="per-ball-col">
+            </colgroup>
             <thead>
               <tr>
                 <th scope="col">Ingredient</th>
-                <th scope="col">Whole batch (g)</th>
-                <th scope="col">Per ball (g)</th>
+                <th scope="col">Baker %</th>
+                <th scope="col">Batch</th>
+                <th scope="col">Per pizza</th>
               </tr>
             </thead>
-            <tbody id="ingredient-list"></tbody>
+            <tbody>
+              <tr>
+                <td class="ingredient">Flour</td>
+                <td class="percentage-fixed">100%</td>
+                <td id="flour-batch">1,000 g</td>
+                <td id="flour-ball">167 g</td>
+              </tr>
+              <tr>
+                <td class="ingredient">Water</td>
+                <td class="percentage-fixed" id="water-percent">70%</td>
+                <td id="water-batch">700 g</td>
+                <td id="water-ball">117 g</td>
+              </tr>
+              <tr>
+                <td class="ingredient">Salt</td>
+                <td>
+                  <label class="percent-input-wrap" for="salt-percent">
+                    <span class="sr-only">Salt baker's percentage</span>
+                    <input class="percent-input recipe-percent" id="salt-percent" type="number" min="0" max="20" step="0.1" value="1.5">
+                    <span>%</span>
+                  </label>
+                </td>
+                <td id="salt-batch">15 g</td>
+                <td id="salt-ball">3 g</td>
+              </tr>
+              <tr>
+                <td class="ingredient">Yeast</td>
+                <td>
+                  <label class="percent-input-wrap" for="yeast-percent">
+                    <span class="sr-only">Yeast baker's percentage</span>
+                    <input class="percent-input recipe-percent" id="yeast-percent" type="number" min="0" max="20" step="0.1" value="0.4">
+                    <span>%</span>
+                  </label>
+                </td>
+                <td id="yeast-batch">4 g</td>
+                <td id="yeast-ball">1 g</td>
+              </tr>
+              <tr>
+                <td class="ingredient">Sugar</td>
+                <td>
+                  <label class="percent-input-wrap" for="sugar-percent">
+                    <span class="sr-only">Sugar baker's percentage</span>
+                    <input class="percent-input recipe-percent" id="sugar-percent" type="number" min="0" max="100" step="0.1" value="0.4">
+                    <span>%</span>
+                  </label>
+                </td>
+                <td id="sugar-batch">4 g</td>
+                <td id="sugar-ball">1 g</td>
+              </tr>
+              <tr>
+                <td class="ingredient">Oil · optional</td>
+                <td>
+                  <label class="percent-input-wrap" for="oil-percent">
+                    <span class="sr-only">Olive oil baker's percentage</span>
+                    <input class="percent-input recipe-percent" id="oil-percent" type="number" min="0" max="100" step="0.1" value="0">
+                    <span>%</span>
+                  </label>
+                </td>
+                <td id="oil-batch">0 g</td>
+                <td id="oil-ball">0 g</td>
+              </tr>
+            </tbody>
           </table>
         </div>
-        <p class="note">Recipe ratios: 1000 g flour, 700 g water, 15 g salt, 4 g yeast, and 4 g sugar. Salt, yeast, and sugar keep the same proportions as you change hydration and batch size.</p>
-        <p class="error" id="error-message" role="alert" hidden></p>
-      </div>
+        <p class="yield-note" id="yield-note" aria-live="polite">Yield: 6 dough balls at about 10.1 oz each — 3.8 oz more than six 9.5 oz balls.</p>
+        <p class="note"><strong>Tip:</strong> Edit any baker % to tune the dough. Longer proofing needs less yeast; time and temperature matter, so adjust your yeast for your schedule.</p>
+      </section>
     </section>
 
-    <footer class="site-footer">A little flour, a little patience, a very good pizza.</footer>
+    <footer class="site-footer">
+      <span>Hydration = water ÷ flour. Recipe weights are rounded up to whole grams.</span>
+      <span id="feedback" role="status" aria-live="polite"></span>
+    </footer>
   </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
     const gramsPerOunce = 28.349523125;
-    const recipeRatios = [
-      { name: "Flour", percentage: 1 },
-      { name: "Water", percentage: 0 },
-      { name: "Salt", percentage: 15 / 1000 },
-      { name: "Yeast", percentage: 4 / 1000 },
-      { name: "Sugar", percentage: 4 / 1000 }
-    ];
+    const defaults = {
+      hydration: 70,
+      ballCount: 6,
+      pizzaDiameterInches: 12,
+      percentages: { salt: 1.5, yeast: 0.4, sugar: 0.4, oil: 0 }
+    };
 
     const hydrationInput = document.querySelector("#hydration");
     const ballCountInput = document.querySelector("#ball-count");
-    const ballWeightInput = document.querySelector("#ball-weight");
+    const pizzaDiameterInput = document.querySelector("#pizza-diameter");
     const hydrationValue = document.querySelector("#hydration-value");
     const ballCountValue = document.querySelector("#ball-count-value");
-    const ballWeightValue = document.querySelector("#ball-weight-value");
+    const diameterInches = document.querySelector("#diameter-inches");
+    const diameterCentimeters = document.querySelector("#diameter-centimeters");
+    const pizzaAnswerTitle = document.querySelector("#pizza-answer-title");
+    const pizzaAnswerDetail = document.querySelector("#pizza-answer-detail");
     const totalWeight = document.querySelector("#total-weight");
-    const ingredientList = document.querySelector("#ingredient-list");
-    const errorMessage = document.querySelector("#error-message");
-    const suggestionButton = document.querySelector("#use-suggestion");
+    const hydrationHint = document.querySelector("#hydration-hint");
+    const toast = document.querySelector("#toast");
+    const percentageInputs = [...document.querySelectorAll(".recipe-percent")];
+    let toastTimer;
 
-    function formatGrams(value) {
-      return value.toLocaleString(undefined, {
-        minimumFractionDigits: 1,
-        maximumFractionDigits: 1
+    function roundToStep(value, step, base = 0) {
+      return Number((Math.round((value - base) / step) * step + base).toFixed(step < 1 ? 1 : 0));
+    }
+
+    function readSharedNumber(params, key, fallback, min, max, step, base = 0) {
+      if (!params.has(key)) return fallback;
+      const raw = params.get(key);
+      const value = Number(raw);
+      if (raw === null || raw.trim() === "" || !Number.isFinite(value) || value < min || value > max) {
+        return fallback;
+      }
+      return Math.min(max, Math.max(min, roundToStep(value, step, base)));
+    }
+
+    function loadSharedSettings() {
+      const params = new URLSearchParams(location.search);
+      if (!params.size) return;
+
+      hydrationInput.value = String(readSharedNumber(params, "h", defaults.hydration, 50, 80, 5));
+      ballCountInput.value = String(readSharedNumber(params, "n", defaults.ballCount, 1, 12, 1));
+      const diameter = params.has("d")
+        ? readSharedNumber(params, "d", defaults.pizzaDiameterInches, 8, 16, 1)
+        : params.has("w")
+          ? Math.round(12 * Math.sqrt(readSharedNumber(params, "w", 287, 137, 437, 50, 137) / 287))
+          : defaults.pizzaDiameterInches;
+      pizzaDiameterInput.value = String(Math.min(16, Math.max(8, diameter)));
+      percentageInputs.forEach((input) => {
+        const key = input.id.replace("-percent", "");
+        input.value = String(readSharedNumber(params, key, defaults.percentages[key], 0, Number(input.max), 0.1));
       });
+    }
+
+    function formatWeight(grams) {
+      return `${Math.ceil(grams).toLocaleString()} g`;
+    }
+
+    function formatBallSize(grams) {
+      return `${(grams / gramsPerOunce).toFixed(1)} oz`;
+    }
+
+    function updateRangeProgress(input) {
+      const min = Number(input.min);
+      const max = Number(input.max);
+      const progress = ((Number(input.value) - min) / (max - min)) * 100;
+      input.style.setProperty("--progress", `${progress}%`);
+    }
+
+    function setFeedback(message, isError) {
+      toast.textContent = message;
+      toast.dataset.error = String(Boolean(isError));
+      toast.hidden = false;
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.hidden = true;
+      }, 3200);
+    }
+
+    function hydrationDescription(hydration) {
+      if (hydration <= 62) return "Firmer dough — easier to handle and shape.";
+      if (hydration <= 68) return "Balanced dough — a forgiving place to start.";
+      if (hydration <= 73) return "Soft, airy dough. Handle gently; a strong flour helps.";
+      return "Very soft and sticky dough — best for confident handling.";
     }
 
     function updateCalculator() {
       const hydration = Number(hydrationInput.value);
       const ballCount = Number(ballCountInput.value);
-      const ballWeightOz = Number(ballWeightInput.value);
-      const inputs = [hydrationInput, ballCountInput, ballWeightInput];
-      const hasInvalidInput = inputs.some((input) => !input.value || !input.validity.valid);
+      const pizzaDiameterInches = Number(pizzaDiameterInput.value);
+      const ballWeightGrams = 287 * (pizzaDiameterInches / 12) ** 2;
+      const invalidPercent = percentageInputs.find((input) => !input.value || !input.validity.valid);
 
-      if (hasInvalidInput || !Number.isFinite(hydration + ballCount + ballWeightOz)) {
-        errorMessage.textContent = "Enter a valid hydration, a whole number of balls, and a ball weight greater than zero.";
-        errorMessage.hidden = false;
-        totalWeight.textContent = "—";
-        ingredientList.replaceChildren();
-        return;
+      if (invalidPercent) {
+        invalidPercent.setAttribute("aria-invalid", "true");
+        setFeedback(`Enter a valid ${invalidPercent.id.replace("-percent", "")} percentage (0–${invalidPercent.max}%).`, true);
+        return false;
       }
+
+      percentageInputs.forEach((input) => input.removeAttribute("aria-invalid"));
+      if (!Number.isFinite(hydration + ballCount + ballWeightGrams) || ballCount < 1 || ballWeightGrams <= 0) {
+        setFeedback("Adjust the sliders to valid batch values.", true);
+        return false;
+      }
+
+      const ratios = {
+        flour: 1,
+        water: hydration / 100,
+        salt: Number(document.querySelector("#salt-percent").value) / 100,
+        yeast: Number(document.querySelector("#yeast-percent").value) / 100,
+        sugar: Number(document.querySelector("#sugar-percent").value) / 100,
+        oil: Number(document.querySelector("#oil-percent").value) / 100
+      };
+      const batchGrams = ballCount * ballWeightGrams;
+      const totalRatio = Object.values(ratios).reduce((sum, ratio) => sum + ratio, 0);
+      const flourGrams = batchGrams / totalRatio;
+      const ingredientOrder = ["flour", "water", "salt", "yeast", "sugar", "oil"];
+      let roundedBatchGrams = 0;
+
+      ingredientOrder.forEach((name) => {
+        const ingredientGrams = flourGrams * ratios[name];
+        const percentCell = document.querySelector(`#${name}-percent`);
+        const batchCell = document.querySelector(`#${name}-batch`);
+        const ballCell = document.querySelector(`#${name}-ball`);
+        if (name === "water") {
+          percentCell.textContent = `${hydration}%`;
+        } else if (percentCell) {
+          percentCell.setAttribute("aria-label", `${name} baker's percentage: ${percentCell.value}%`);
+          document.querySelector(`#${name}-percent`).closest("td").setAttribute("data-value", `${Number(percentCell.value).toFixed(1)}%`);
+        }
+        roundedBatchGrams += Math.ceil(ingredientGrams);
+        batchCell.textContent = formatWeight(ingredientGrams);
+        ballCell.textContent = formatWeight(ingredientGrams / ballCount);
+      });
 
       hydrationValue.textContent = `${hydration}%`;
       ballCountValue.textContent = `${ballCount}`;
-      ballWeightValue.textContent = `${ballWeightOz.toFixed(1)} oz`;
-      const batchWeightGrams = ballCount * ballWeightOz * gramsPerOunce;
-      const hydrationRatio = hydration / 100;
-      const totalRatio = 1 + hydrationRatio + recipeRatios[2].percentage + recipeRatios[3].percentage + recipeRatios[4].percentage;
-      const flourGrams = batchWeightGrams / totalRatio;
-      const ingredients = recipeRatios.map((ingredient) => {
-        const ratio = ingredient.name === "Water" ? hydrationRatio : ingredient.percentage;
-        const grams = flourGrams * ratio;
-        return {
-          name: ingredient.name,
-          grams,
-          perBall: grams / ballCount
-        };
+      diameterInches.textContent = `${pizzaDiameterInches}″`;
+      diameterCentimeters.textContent = `${(pizzaDiameterInches * 2.54).toFixed(1)} cm`;
+      document.querySelector("#diameter-value").setAttribute("aria-label", `${pizzaDiameterInches} inches, ${(pizzaDiameterInches * 2.54).toFixed(1)} centimeters`);
+      pizzaAnswerTitle.textContent = `${ballCount} × ${pizzaDiameterInches}″ pizzas`;
+      pizzaAnswerDetail.textContent = `${(pizzaDiameterInches * 2.54).toFixed(1)} cm diameter · ${formatBallSize(ballWeightGrams)} dough each`;
+      totalWeight.textContent = formatWeight(roundedBatchGrams);
+      const standardBatchGrams = ballCount * 9.5 * gramsPerOunce;
+      const surplusOunces = (roundedBatchGrams - standardBatchGrams) / gramsPerOunce;
+      const yieldDifference = surplusOunces >= 0
+        ? `About ${surplusOunces.toFixed(1)} oz extra after portioning ${ballCount} × 9.5 oz balls.`
+        : `About ${Math.abs(surplusOunces).toFixed(1)} oz short of ${ballCount} × 9.5 oz balls.`;
+      document.querySelector("#yield-note").textContent =
+        `Yield: ${ballCount} dough balls at about ${formatBallSize(ballWeightGrams)} each. ${yieldDifference}`;
+      hydrationHint.textContent = hydrationDescription(hydration);
+      [hydrationInput, ballCountInput, pizzaDiameterInput].forEach(updateRangeProgress);
+      document.querySelectorAll("[data-hydration]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(Number(button.dataset.hydration) === hydration));
       });
-
-      totalWeight.textContent = `${formatGrams(batchWeightGrams)} g · ${(batchWeightGrams / gramsPerOunce).toFixed(1)} oz`;
-      ingredientList.replaceChildren(...ingredients.map((ingredient) => {
-        const row = document.createElement("tr");
-        const name = document.createElement("td");
-        const batch = document.createElement("td");
-        const perBall = document.createElement("td");
-
-        name.className = "ingredient";
-        name.textContent = ingredient.name;
-        batch.textContent = formatGrams(ingredient.grams);
-        perBall.textContent = formatGrams(ingredient.perBall);
-        row.append(name, batch, perBall);
-        return row;
-      }));
-      errorMessage.hidden = true;
+      return true;
     }
 
-    [hydrationInput, ballCountInput, ballWeightInput].forEach((input) => {
-      input.addEventListener("input", updateCalculator);
+    function getRecipeText() {
+      const hydration = Number(hydrationInput.value);
+      const ballCount = Number(ballCountInput.value);
+      const pizzaDiameterInches = Number(pizzaDiameterInput.value);
+      const ballWeightGrams = 287 * (pizzaDiameterInches / 12) ** 2;
+      const percentages = Object.fromEntries(percentageInputs.map((input) => [
+        input.id.replace("-percent", ""),
+        Number(input.value)
+      ]));
+      const ratios = {
+        flour: 1,
+        water: hydration / 100,
+        salt: percentages.salt / 100,
+        yeast: percentages.yeast / 100,
+        sugar: percentages.sugar / 100,
+        oil: percentages.oil / 100
+      };
+      const flourGrams = (ballCount * ballWeightGrams) / Object.values(ratios).reduce((sum, ratio) => sum + ratio, 0);
+      const names = { flour: "Flour", water: "Water", salt: "Salt", yeast: "Yeast", sugar: "Sugar", oil: "Olive oil" };
+      const lines = [
+        `Pizza dough · ${ballCount} × ${formatBallSize(ballWeightGrams)} balls · ${pizzaDiameterInches}″ pizzas · ${hydration}% hydration`,
+        `Total dough: ${formatWeight(Object.values(ratios).reduce((sum, ratio) => sum + Math.ceil(flourGrams * ratio), 0))}`,
+        ""
+      ];
+
+      Object.keys(ratios).forEach((name) => {
+        if (name === "oil" && percentages.oil === 0) return;
+        const ingredientWeight = flourGrams * ratios[name];
+        lines.push(`${names[name]}: ${formatWeight(ingredientWeight)} total (${formatWeight(ingredientWeight / ballCount)} per pizza) · ${(ratios[name] * 100).toFixed(1)}%`);
+      });
+      return lines.join("\n");
+    }
+
+    function buildShareUrl() {
+      const url = new URL(location.href);
+      url.search = "";
+      url.hash = "";
+      url.searchParams.set("h", hydrationInput.value);
+      url.searchParams.set("n", ballCountInput.value);
+      url.searchParams.set("d", pizzaDiameterInput.value);
+      percentageInputs.forEach((input) => {
+        url.searchParams.set(input.id.replace("-percent", ""), input.value);
+      });
+      return url.toString();
+    }
+
+    async function copyToClipboard(text, successMessage) {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        setFeedback("Clipboard access is unavailable in this browser.", true);
+        return false;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        setFeedback(successMessage, false);
+        return true;
+      } catch (error) {
+        console.error("Could not copy calculator text to the clipboard.", error);
+        setFeedback("Copy failed. Check this page's clipboard permission and try again.", true);
+        return false;
+      }
+    }
+
+    hydrationInput.addEventListener("input", updateCalculator);
+    ballCountInput.addEventListener("input", updateCalculator);
+    pizzaDiameterInput.addEventListener("input", updateCalculator);
+    percentageInputs.forEach((input) => input.addEventListener("input", updateCalculator));
+    document.querySelector("#calculate-recipe").addEventListener("click", (event) => {
+      if (updateCalculator()) {
+        document.querySelector("#recipe-results").hidden = false;
+        document.body.classList.add("results-visible");
+        event.currentTarget.textContent = "Recalculate recipe";
+      }
     });
 
-    suggestionButton.addEventListener("click", () => {
-      hydrationInput.value = "65";
+    document.querySelectorAll("[data-hydration]").forEach((button) => {
+      button.addEventListener("click", () => {
+        hydrationInput.value = button.dataset.hydration;
+        updateCalculator();
+      });
+    });
+
+    document.querySelectorAll("[data-diameter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        pizzaDiameterInput.value = button.dataset.diameter;
+        updateCalculator();
+      });
+    });
+
+    document.querySelector("#copy-recipe").addEventListener("click", () => {
+      copyToClipboard(getRecipeText(), "Recipe copied. Ready to mix.");
+    });
+
+    document.querySelector("#share-recipe").addEventListener("click", async () => {
+      const url = buildShareUrl();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Pizzulator recipe", text: getRecipeText(), url });
+          setFeedback("Recipe shared.", false);
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            console.error("Could not share the pizza dough recipe.", error);
+            setFeedback("Sharing failed. Try Copy recipe instead.", true);
+          }
+        }
+      } else {
+        await copyToClipboard(url, "Share link copied.");
+      }
+    });
+
+    document.querySelector("#reset-recipe").addEventListener("click", () => {
+      hydrationInput.value = String(defaults.hydration);
+      ballCountInput.value = String(defaults.ballCount);
+      pizzaDiameterInput.value = String(defaults.pizzaDiameterInches);
+      percentageInputs.forEach((input) => {
+        input.value = String(defaults.percentages[input.id.replace("-percent", "")]);
+      });
+      const cleanUrl = new URL(location.href);
+      cleanUrl.search = "";
+      cleanUrl.hash = "";
+      history.replaceState(null, "", cleanUrl);
       updateCalculator();
+      setFeedback("Back to your original recipe settings.", false);
     });
 
+    loadSharedSettings();
     updateCalculator();
   </script>
 </body>
