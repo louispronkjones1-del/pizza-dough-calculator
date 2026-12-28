@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e8">
+  <meta name="description" content="Plan your next pizza night with easy dough sliders and exact ingredient weights.">
+  <title>Pizza Dough Calculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #29251f;
+      background: #f7f2e8;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --ink-soft: #746d62;
+      --line: #e8dfd1;
+      --tomato: #c84f32;
+      --tomato-dark: #a63d27;
+      --basil: #355a42;
+      --cream: #fffdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 20px 56px;
+      background:
+        radial-gradient(ellipse at 10% 12%, rgb(226 171 91 / 12%), transparent 32rem),
+        #f7f2e8;
+    }
+
+    main {
+      width: min(100%, 920px);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 52px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #29251f;
+      font-size: 0.95rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: #f4dfb9;
+      font-size: 1.2rem;
+    }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--basil);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .header-pill::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6f9a61;
+      content: "";
+    }
+
+    .hero {
+      max-width: 700px;
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--tomato);
+      font-size: 0.74rem;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.7rem, 8vw, 5rem);
+      font-weight: 500;
+      letter-spacing: -0.065em;
+      line-height: 0.98;
+    }
+
+    h1 span {
+      color: var(--tomato);
+      font-style: italic;
+    }
+
+    .intro {
+      max-width: 510px;
+      margin: 17px auto 0;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .calculator {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--cream);
+      box-shadow: 0 20px 60px rgb(65 48 28 / 8%);
+    }
+
+    .settings {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding: 28px;
+      background: #fcf8f0;
+    }
+
+    .slider-card {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .slider-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      color: #575046;
+      font-size: 0.83rem;
+      font-weight: 750;
+    }
+
+    .slider-value {
+      color: #29251f;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 850;
+    }
+
+    .range {
+      width: 100%;
+      height: 26px;
+      margin: 0;
+      padding: 0;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .range::-webkit-slider-runnable-track {
+      height: 7px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #d45b39, #e59b56);
+    }
+
+    .range::-moz-range-track {
+      height: 7px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #d45b39, #e59b56);
+    }
+
+    .range::-webkit-slider-thumb {
+      width: 22px;
+      height: 22px;
+      margin-top: -7.5px;
+      appearance: none;
+      border: 4px solid #fffdf8;
+      border-radius: 50%;
+      background: var(--tomato);
+      box-shadow: 0 1px 5px rgb(47 30 18 / 25%);
+    }
+
+    .range::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border: 4px solid #fffdf8;
+      border-radius: 50%;
+      background: var(--tomato);
+      box-shadow: 0 1px 5px rgb(47 30 18 / 25%);
+    }
+
+    .range:focus-visible {
+      outline: 3px solid rgb(200 79 50 / 22%);
+      outline-offset: 5px;
+    }
+
+    .range-ends {
+      display: flex;
+      justify-content: space-between;
+      margin-top: -8px;
+      color: #928a7d;
+      font-size: 0.7rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .suggestion {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 28px 26px;
+      border: 1px solid #efdfc3;
+      border-radius: 16px;
+      padding: 17px 18px;
+      background: #fff8e9;
+    }
+
+    .suggestion-copy {
+      display: grid;
+      gap: 4px;
+    }
+
+    .suggestion-label {
+      color: #8d6a33;
+      font-size: 0.68rem;
+      font-weight: 850;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .suggestion-copy strong {
+      color: #383024;
+      font-size: 0.96rem;
+    }
+
+    .suggestion-copy span:last-child {
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    button {
+      min-height: 42px;
+      flex: 0 0 auto;
+      border: 0;
+      border-radius: 10px;
+      padding: 0 15px;
+      background: var(--basil);
+      color: white;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 140ms ease, transform 140ms ease;
+    }
+
+    button:hover {
+      background: #284934;
+      transform: translateY(-1px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgb(53 90 66 / 25%);
+      outline-offset: 3px;
+    }
+
+    .results {
+      padding: 27px 28px 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .results-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+    }
+
+    .yield {
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .yield strong {
+      display: block;
+      margin-top: 3px;
+      color: #29251f;
+      font-size: 1.05rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #eee8dd;
+    }
+
+    th {
+      color: #81796d;
+      font-size: 0.68rem;
+      font-weight: 850;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    th:not(:first-child),
+    td:not(:first-child) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    td {
+      font-size: 0.94rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .ingredient {
+      font-weight: 750;
+    }
+
+    .note {
+      margin: 15px 0 0;
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+
+    .error {
+      margin: 16px 0 0;
+      color: #a32e20;
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .site-footer {
+      margin-top: 22px;
+      color: #8d8578;
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 14px 14px 34px;
+      }
+
+      .site-header {
+        margin-bottom: 38px;
+      }
+
+      .header-pill {
+        font-size: 0.65rem;
+      }
+
+      .settings {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 22px 20px 18px;
+      }
+
+      .suggestion {
+        align-items: flex-start;
+        margin: 0 16px 20px;
+        padding: 15px;
+      }
+
+      .suggestion-copy span:last-child {
+        max-width: 250px;
+      }
+
+      button {
+        min-height: 44px;
+        padding: 0 12px;
+      }
+
+      .results {
+        padding: 22px 16px 18px;
+      }
+
+      th,
+      td {
+        padding: 12px 6px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .brand {
+        font-size: 0.85rem;
+      }
+
+      .suggestion {
+        flex-direction: column;
+      }
+
+      .suggestion button {
+        width: 100%;
+      }
+
+      .results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .yield {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Pizza Dough Lab home">
+        <span class="brand-mark" aria-hidden="true">🍕</span>
+        <span>Pizza Dough Lab</span>
+      </a>
+      <span class="header-pill">Made for pizza night</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Your next pizza starts here</p>
+      <h1 id="page-title">Dial in your <span>dough.</span></h1>
+      <p class="intro">Slide to set your batch, pick a hydration, and get the exact weights. Simple ingredients, better pizza.</p>
+    </section>
+
+    <section class="calculator" aria-label="Pizza dough calculator">
+      <div class="settings">
+        <label class="slider-card" for="hydration">
+          <span class="slider-heading"><span>Hydration</span><output class="slider-value" id="hydration-value" for="hydration">70%</output></span>
+          <input class="range" id="hydration" name="hydration" type="range" min="50" max="80" step="1" value="70">
+          <span class="range-ends" aria-hidden="true"><span>50%</span><span>80%</span></span>
+        </label>
+        <label class="slider-card" for="ball-count">
+          <span class="slider-heading"><span>Dough balls</span><output class="slider-value" id="ball-count-value" for="ball-count">6</output></span>
+          <input class="range" id="ball-count" name="ball-count" type="range" min="1" max="12" step="1" value="6">
+          <span class="range-ends" aria-hidden="true"><span>1 ball</span><span>12 balls</span></span>
+        </label>
+        <label class="slider-card" for="ball-weight">
+          <span class="slider-heading"><span>Size per ball</span><output class="slider-value" id="ball-weight-value" for="ball-weight">9.5 oz</output></span>
+          <input class="range" id="ball-weight" name="ball-weight" type="range" min="5" max="16" step="0.5" value="9.5">
+          <span class="range-ends" aria-hidden="true"><span>5 oz</span><span>16 oz</span></span>
+        </label>
+      </div>
+
+      <aside class="suggestion" aria-label="Suggested pizza dough hydration">
+        <div class="suggestion-copy">
+          <span class="suggestion-label">Our classic pick</span>
+          <strong>65% hydration</strong>
+          <span>A supple dough that’s easier to handle and shape. New to pizza dough? Start here.</span>
+        </div>
+        <button id="use-suggestion" type="button">Use 65%</button>
+      </aside>
+
+      <div class="results" aria-live="polite">
+        <div class="results-heading">
+          <h2>Your ingredients</h2>
+          <div class="yield">Batch weight<strong id="total-weight">—</strong></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Ingredient</th>
+                <th scope="col">Whole batch (g)</th>
+                <th scope="col">Per ball (g)</th>
+              </tr>
+            </thead>
+            <tbody id="ingredient-list"></tbody>
+          </table>
+        </div>
+        <p class="note">Recipe ratios: 1000 g flour, 700 g water, 15 g salt, 4 g yeast, and 4 g sugar. Salt, yeast, and sugar keep the same proportions as you change hydration and batch size.</p>
+        <p class="error" id="error-message" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <footer class="site-footer">A little flour, a little patience, a very good pizza.</footer>
+  </main>
+
+  <script>
+    const gramsPerOunce = 28.349523125;
+    const recipeRatios = [
+      { name: "Flour", percentage: 1 },
+      { name: "Water", percentage: 0 },
+      { name: "Salt", percentage: 15 / 1000 },
+      { name: "Yeast", percentage: 4 / 1000 },
+      { name: "Sugar", percentage: 4 / 1000 }
+    ];
+
+    const hydrationInput = document.querySelector("#hydration");
+    const ballCountInput = document.querySelector("#ball-count");
+    const ballWeightInput = document.querySelector("#ball-weight");
+    const hydrationValue = document.querySelector("#hydration-value");
+    const ballCountValue = document.querySelector("#ball-count-value");
+    const ballWeightValue = document.querySelector("#ball-weight-value");
+    const totalWeight = document.querySelector("#total-weight");
+    const ingredientList = document.querySelector("#ingredient-list");
+    const errorMessage = document.querySelector("#error-message");
+    const suggestionButton = document.querySelector("#use-suggestion");
+
+    function formatGrams(value) {
+      return value.toLocaleString(undefined, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1
+      });
+    }
+
+    function updateCalculator() {
+      const hydration = Number(hydrationInput.value);
+      const ballCount = Number(ballCountInput.value);
+      const ballWeightOz = Number(ballWeightInput.value);
+      const inputs = [hydrationInput, ballCountInput, ballWeightInput];
+      const hasInvalidInput = inputs.some((input) => !input.value || !input.validity.valid);
+
+      if (hasInvalidInput || !Number.isFinite(hydration + ballCount + ballWeightOz)) {
+        errorMessage.textContent = "Enter a valid hydration, a whole number of balls, and a ball weight greater than zero.";
+        errorMessage.hidden = false;
+        totalWeight.textContent = "—";
+        ingredientList.replaceChildren();
+        return;
+      }
+
+      hydrationValue.textContent = `${hydration}%`;
+      ballCountValue.textContent = `${ballCount}`;
+      ballWeightValue.textContent = `${ballWeightOz.toFixed(1)} oz`;
+      const batchWeightGrams = ballCount * ballWeightOz * gramsPerOunce;
+      const hydrationRatio = hydration / 100;
+      const totalRatio = 1 + hydrationRatio + recipeRatios[2].percentage + recipeRatios[3].percentage + recipeRatios[4].percentage;
+      const flourGrams = batchWeightGrams / totalRatio;
+      const ingredients = recipeRatios.map((ingredient) => {
+        const ratio = ingredient.name === "Water" ? hydrationRatio : ingredient.percentage;
+        const grams = flourGrams * ratio;
+        return {
+          name: ingredient.name,
+          grams,
+          perBall: grams / ballCount
+        };
+      });
+
+      totalWeight.textContent = `${formatGrams(batchWeightGrams)} g · ${(batchWeightGrams / gramsPerOunce).toFixed(1)} oz`;
+      ingredientList.replaceChildren(...ingredients.map((ingredient) => {
+        const row = document.createElement("tr");
+        const name = document.createElement("td");
+        const batch = document.createElement("td");
+        const perBall = document.createElement("td");
+
+        name.className = "ingredient";
+        name.textContent = ingredient.name;
+        batch.textContent = formatGrams(ingredient.grams);
+        perBall.textContent = formatGrams(ingredient.perBall);
+        row.append(name, batch, perBall);
+        return row;
+      }));
+      errorMessage.hidden = true;
+    }
+
+    [hydrationInput, ballCountInput, ballWeightInput].forEach((input) => {
+      input.addEventListener("input", updateCalculator);
+    });
+
+    suggestionButton.addEventListener("click", () => {
+      hydrationInput.value = "65";
+      updateCalculator();
+    });
+
+    updateCalculator();
+  </script>
+</body>
+</html>
